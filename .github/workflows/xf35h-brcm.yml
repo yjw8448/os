@@ -24,7 +24,7 @@ jobs:
           set -eu
           sudo apt-get update -q
           sudo apt-get install -y -q --no-install-recommends build-essential squashfs-tools uidmap util-linux
-          unshare --user --mount --map-root-user true
+          sudo unshare --user --mount --map-root-user true
 
       - name: Install Bazelisk
         run: |

@@ -36,7 +36,7 @@ jobs:
           echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
 
       - name: Build RK3326 image with brcmfmac
-        run: bazel build --config=rk3326 //targets/sd_image/soc/rockchip/rk3326:gizlet-os-rk3326
+        run: sudo -E env PATH="$PATH" bazel build --config=rk3326 //targets/sd_image/soc/rockchip/rk3326:gizlet-os-rk3326
 
       - name: Stage image
         run: |

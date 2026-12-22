@@ -7,13 +7,13 @@ _GITLAB = "https://gitlab.com/kernel-firmware/linux-firmware/-/raw/%s/" % LINUX_
 
 _KERNEL_ORG = "https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git/plain/"
 
-_LIBREELEC_BRCM = "https://raw.githubusercontent.com/LibreELEC/brcmfmac_sdio-firmware-rpi/master/firmware/brcm/"
+_LIBREELEC_BRCM = "https://raw.githubusercontent.com/LibreELEC/brcmfmac_sdio-firmware-rpi/master/firmware/cypress/"
 
 # BCM43438/AP6212 firmware is not in linux-firmware 20261019; use pinned
 # LibreELEC RPi (BCM43438A1) and kernel-firmware AP6212 nvram sources.
 _EXTRA_URLS = {
-    "brcm/brcmfmac43430-sdio.bin": _LIBREELEC_BRCM + "brcmfmac43430-sdio.bin",
-    "brcm/brcmfmac43430-sdio.clm_blob": _LIBREELEC_BRCM + "brcmfmac43430-sdio.clm_blob",
+    "brcm/brcmfmac43430-sdio.bin": _LIBREELEC_BRCM + "cyfmac43430-sdio.bin",
+    "brcm/brcmfmac43430-sdio.clm_blob": _LIBREELEC_BRCM + "cyfmac43430-sdio.clm_blob",
     "brcm/brcmfmac43430-sdio.txt": _GITLAB + "brcm/brcmfmac43430-sdio.AP6212.txt",
     "brcm/brcmfmac43430a0-sdio.txt": _GITLAB + "brcm/brcmfmac43430-sdio.AP6212.txt",
 }

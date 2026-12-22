@@ -1,0 +1,14 @@
+"""Seekwave SV6160 / Rockchip RK915 SDIO WiFi driver and firmware.
+
+The SDIO ID 0x0296:0x5348 used by XiFan XF35H/XF40H-class handhelds is
+matched by this driver's sdio_device_id table. Source and firmware are
+from https://codeberg.org/aenertia/sv6160-rk915 (GPL-2.0).
+"""
+
+exports_files([
+    "sv6160_core.c",
+    "sv6160_sdio.c",
+    "sv6160.h",
+    "ssv6160-fw.bin",
+    "ssv6160-patch.bin",
+])

@@ -141,6 +141,13 @@ soc_linux_kernel(
         ":panel_driver": "drivers/gpu/drm/panel/panel-generic-dsi.c",
         "@rocknix_joypad//:rocknix-singleadc-joypad.c": "drivers/input/joystick/rocknix-singleadc-joypad.c",
         "@rocknix_joypad//:rocknix-joypad.h": "drivers/input/joystick/rocknix-joypad.h",
+        # Seekwave SV6160 / RK915 SDIO WiFi: XF35H reports SDIO 0x0296:0x5348.
+        # Built in (not a module) so it binds without modules.alias/depmod.
+        "//third_party/sv6160:sv6160_core.c": "drivers/net/wireless/sv6160_core.c",
+        "//third_party/sv6160:sv6160_sdio.c": "drivers/net/wireless/sv6160_sdio.c",
+        "//third_party/sv6160:sv6160.h": "drivers/net/wireless/sv6160.h",
+        "//third_party/sv6160:ssv6160-fw.bin": "firmware/ssv6160-fw.bin",
+        "//third_party/sv6160:ssv6160-patch.bin": "firmware/ssv6160-patch.bin",
     },
     config = "kernel/kernel.config",
     module_archives = [

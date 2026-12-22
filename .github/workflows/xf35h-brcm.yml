@@ -1,0 +1,54 @@
+name: XF35H BRCM build
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install build tools
+        run: |
+          set -eu
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends build-essential squashfs-tools uidmap util-linux
+          unshare --user --mount --map-root-user true
+
+      - name: Install Bazelisk
+        run: |
+          set -eu
+          curl -fsSL -o "$RUNNER_TEMP/bazel" \
+            https://github.com/bazelbuild/bazelisk/releases/download/v1.30.0/bazelisk-linux-arm64
+          echo 'b2bcc040c213b44586b121bda6d983c35df121b917c3a7a66fb16f2fa0df1a4f  '"$RUNNER_TEMP/bazel" | sha256sum -c -
+          chmod +x "$RUNNER_TEMP/bazel"
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+
+      - name: Build RK3326 image with brcmfmac
+        run: bazel build --config=rk3326 //targets/sd_image/soc/rockchip/rk3326:gizlet-os-rk3326
+
+      - name: Stage image
+        run: |
+          set -eu
+          mkdir -p "$RUNNER_TEMP/out"
+          find bazel-bin/targets/sd_image/soc/rockchip/rk3326 -maxdepth 1 -type f -o -type l | head -30
+          cp -L bazel-bin/targets/sd_image/soc/rockchip/rk3326/gizlet-os-rk3326.img.gz "$RUNNER_TEMP/out/" \
+            || cp -L bazel-bin/targets/sd_image/soc/rockchip/rk3326/gizlet-os-rk3326* "$RUNNER_TEMP/out/"
+          ls -lh "$RUNNER_TEMP/out"
+
+      - name: Upload image
+        uses: actions/upload-artifact@v4
+        with:
+          name: gizlet-os-rk3326-xf35h-brcm
+          path: ${{ runner.temp }}/out/*
+          if-no-files-found: error
+          retention-days: 14

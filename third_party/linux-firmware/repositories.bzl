@@ -7,7 +7,25 @@ _GITLAB = "https://gitlab.com/kernel-firmware/linux-firmware/-/raw/%s/" % LINUX_
 
 _KERNEL_ORG = "https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git/plain/"
 
+_LIBREELEC_BRCM = "https://raw.githubusercontent.com/LibreELEC/brcmfmac_sdio-firmware-rpi/master/firmware/brcm/"
+
+# BCM43438/AP6212 firmware is not in linux-firmware 20261019; use pinned
+# LibreELEC RPi (BCM43438A1) and kernel-firmware AP6212 nvram sources.
+_EXTRA_URLS = {
+    "brcm/brcmfmac43430-sdio.bin": _LIBREELEC_BRCM + "brcmfmac43430-sdio.bin",
+    "brcm/brcmfmac43430-sdio.clm_blob": _LIBREELEC_BRCM + "brcmfmac43430-sdio.clm_blob",
+    "brcm/brcmfmac43430-sdio.txt": _GITLAB + "brcm/brcmfmac43430-sdio.AP6212.txt",
+    "brcm/brcmfmac43430a0-sdio.txt": _GITLAB + "brcm/brcmfmac43430-sdio.AP6212.txt",
+}
+
 def _urls(upstream_path, sha256):
+    if upstream_path in _EXTRA_URLS:
+        return [
+            _EXTRA_URLS[upstream_path],
+            _KERNEL_ORG + upstream_path + "?h=" + LINUX_FIRMWARE_TAG,
+            _GITLAB + upstream_path,
+            sha256,
+        ]
     return [
         _KERNEL_ORG + upstream_path + "?h=" + LINUX_FIRMWARE_TAG,
         _GITLAB + upstream_path,

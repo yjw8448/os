@@ -4,6 +4,12 @@ LINUX_FIRMWARE_TAG = "20261019"
 
 # Pinned firmware files installed under /usr/lib/firmware/<path>.
 FIRMWARE_SHA256 = {
+    # Broadcom BCM43438/AP6212 SDIO Wi-Fi (XiFan XF35H).
+    "brcm/brcmfmac43430-sdio.bin": "0717f8e798f3962230e76e9d840385ba127a38d31d6a55acd5c97cf53e4acc9d",
+    "brcm/brcmfmac43430-sdio.clm_blob": "3376b9c9b32d16bf762e21c7fafb665365070ae240d092498d0d1987c22022aa",
+    "brcm/brcmfmac43430-sdio.txt": "fdef0603345dd023ad28c0eff2d5167915c617bee2d6944da9a6da1c4ac87ca5",
+    "brcm/brcmfmac43430a0-sdio.bin": "ad85074b7919517d7e1a7e463e0176d46e7b312216bd7aa372e4aee2bfe8e07a",
+    "brcm/brcmfmac43430a0-sdio.txt": "fdef0603345dd023ad28c0eff2d5167915c617bee2d6944da9a6da1c4ac87ca5",
     # Atheros ath9k_htc USB (AR9271, AR7010).
     "ath9k_htc/htc_7010-1.4.0.fw": "737850aaf66ca13f82e0f5ca5e758f606f840c2f23c291350ab916bbf88e6f75",
     "ath9k_htc/htc_9271-1.4.0.fw": "78f7d592a95b419a02fde7440f30c606fc31a871cf0ce150ced40d4857173eb0",

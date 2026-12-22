@@ -4094,7 +4094,6 @@ fn store_http() -> Result<&'static StoreHttp, Error> {
                         .pool_idle_timeout(Duration::from_secs(60))
                         .pool_max_idle_per_host(6)
                         .user_agent(crate::http::user_agent())
-                        .proxy(reqwest::Proxy::from_env())
                         .build()
                     {
                         Ok(c) => c,

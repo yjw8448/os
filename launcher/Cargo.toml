@@ -33,7 +33,7 @@ qrcodegen = "1.8"
 # Enable JPEG decoding on desktop builds (Gizlet OS runtime 1 builds raylib with SUPPORT_FILEFORMAT_JPG=1).
 raylib-sys = { version = "6.0", features = ["SUPPORT_FILEFORMAT_JPG"] }
 rayui = { git = "https://github.com/gizlet/rayui", tag = "v0.10.0" }
-reqwest = { version = "0.13", default-features = false, features = ["rustls-no-provider", "stream", "proxy"] }
+reqwest = { version = "0.13", default-features = false, features = ["rustls-no-provider", "stream", "system-proxy"] }
 ring = "0.17"
 rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
 serde = { version = "1", features = ["derive"] }

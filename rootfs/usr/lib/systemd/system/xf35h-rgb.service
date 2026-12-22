@@ -1,0 +1,11 @@
+[Unit]
+Description=XF35H Joystick RGB LED (CH32V003 via /dev/ttyS2)
+ConditionPathExists=/dev/ttyS2
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/xf35h-rgb flow
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

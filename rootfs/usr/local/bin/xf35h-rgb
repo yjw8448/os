@@ -1,0 +1,42 @@
+#!/bin/bash
+# XF35H joystick RGB LED control (ported from AURKNIX XiFan XF40H quirk).
+# GPIO65 (GPIO2_A1) powers the RGB ring; CH32V003 MCU on /dev/ttyS2.
+COMPAT=/proc/device-tree/compatible
+if [ -r "$COMPAT" ] && ! tr '\0' '\n' < "$COMPAT" | grep -q 'xifan,xf35h'; then
+    exit 0
+fi
+
+UART_DEV=/dev/ttyS2
+GPIO65=/sys/class/gpio/gpio65
+
+if [ ! -d "$GPIO65" ]; then
+    echo 65 > /sys/class/gpio/export 2>/dev/null || true
+    if [ -d "$GPIO65" ]; then
+        echo out > "$GPIO65/direction" 2>/dev/null || true
+    fi
+fi
+
+COLOR=${1:-flow}
+case "$COLOR" in
+    off)        echo 0 > "$GPIO65/value"; exit 0 ;;
+    red)        CMD=3 ;;
+    green)      CMD=1 ;;
+    blue)       CMD=2 ;;
+    cyan)       CMD=4 ;;
+    orange)     CMD=5 ;;
+    purple)     CMD=6 ;;
+    white)      CMD=7 ;;
+    flow)       CMD=8 ;;
+    breath_red) CMD=19 ;;
+    breath_green) CMD=17 ;;
+    breath_blue)  CMD=18 ;;
+    breath_cyan)  CMD=20 ;;
+    breath_orange) CMD=21 ;;
+    breath_purple) CMD=22 ;;
+    breath_white)  CMD=23 ;;
+    breath)     CMD=24 ;;
+    *) echo "usage: $0 {off|red|green|blue|cyan|orange|purple|white|flow|breath*}"; exit 1 ;;
+esac
+
+[ -w "$GPIO65/value" ] && echo 1 > "$GPIO65/value"
+exec /usr/local/bin/mcu_led "$UART_DEV" chgmode "$CMD" 1

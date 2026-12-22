@@ -85,6 +85,8 @@ ROOTFS_FILES = {
     "//rootfs:usr/lib/systemd/system/gizlet-usb-relay.service": "usr/lib/systemd/system/gizlet-usb-relay.service",
     "//rootfs:usr/lib/systemd/system/gizlet-usb-storage@.service": "usr/lib/systemd/system/gizlet-usb-storage@.service",
     "//rootfs:usr/lib/systemd/system/gizlet-var.service": "usr/lib/systemd/system/gizlet-var.service",
+    "//rootfs:usr/lib/systemd/system/xf35h-rgb.service": "usr/lib/systemd/system/xf35h-rgb.service",
+    "//rootfs:usr/local/bin/xf35h-rgb": "usr/local/bin/xf35h-rgb",
     "//rootfs:usr/lib/tmpfiles.d/gizlet-pipewire.conf": "usr/lib/tmpfiles.d/gizlet-pipewire.conf",
     "//rootfs:usr/lib/udev/rules.d/90-gizlet-gamepad-leds.rules": "usr/lib/udev/rules.d/90-gizlet-gamepad-leds.rules",
     "//rootfs:usr/lib/udev/rules.d/90-gizlet-hostname.rules": "usr/lib/udev/rules.d/90-gizlet-hostname.rules",
@@ -120,6 +122,7 @@ ROOTFS_EXECUTABLES = {
     "//rootfs:usr/lib/gizlet/gizlet-usb-storage": "usr/lib/gizlet/gizlet-usb-storage",
     "//rootfs:usr/lib/gizlet/gizlet-var": "usr/lib/gizlet/gizlet-var",
     "//rootfs:usr/lib/gizlet/save-boot-log": "usr/lib/gizlet/save-boot-log",
+    "//rootfs:usr/local/bin/mcu_led": "usr/local/bin/mcu_led",
     # The launcher runs against Gizlet runtime 1 (its raylib, Mesa and glibc)
     # through its start script; the CLI uses the base system's loader.
     "//launcher:gizlet-launcher": "usr/lib/gizlet/launcher/bin/gizlet-launcher",
@@ -161,6 +164,8 @@ ROOTFS_ENABLE = [
     "systemd-networkd.service",
     # The clock from the network once Wi-Fi is up; the RK817 RTC keeps it across reboots.
     "systemd-timesyncd.service",
+    # XF35H joystick RGB ring (no-op on other boards via DTB compatible check).
+    "xf35h-rgb.service",
 ]
 
 # The read-only base cannot change /etc/localtime, so it points into /run, where
